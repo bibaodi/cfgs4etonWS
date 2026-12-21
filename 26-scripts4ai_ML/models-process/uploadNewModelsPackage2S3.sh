@@ -2,7 +2,8 @@
 set -e  # exit on error
 
 # Configuration
-S3_FOLDER="s3://yingling-s3test/Models/"
+S3_FOLDER="s3://yingling-s3test/Test-Models/"
+#S3_FOLDER="s3://yingling-s3test/Models/"
 _region="cn-north-1"
 AUTHOR="${USER:-unknown}"
 VERSION="1.0"

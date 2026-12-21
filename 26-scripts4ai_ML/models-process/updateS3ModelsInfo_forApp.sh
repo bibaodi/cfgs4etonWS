@@ -8,7 +8,11 @@ set -e  # exit on error
 # Configuration
 _dst_filename='models_information.json'
 #_dst_filename='models_infomations.json'
-S3_DEST="s3://yingling-s3test/Models/${_dst_filename}"
+
+_DEST_BUCKET="yingling-s3test"
+_S3_PREFIX="Test-Models" # test env
+#_S3_PREFIX="Models" # prod env #S3_DEST="s3://yingling-s3test/Models/${_dst_filename}"
+S3_DEST="s3://${_DEST_BUCKET}/${_S3_PREFIX}/${_dst_filename}"
 AUTHOR="${USER:-unknown}"
 VERSION="1.0"
 
@@ -49,8 +53,8 @@ main() {
         upload_file "$src" "$S3_DEST"
         echo "Upload completed. ACL set to public-read."
         # Optionally print public URL
-        echo "Public URL: https://yingling-s3test.s3.amazonaws.com/Models/${_dst_filename}"
-	echo "https://yingling-s3test.s3.cn-north-1.amazonaws.com.cn/Models/${_dst_filename}"
+        echo "Public URL: https://${_DEST_BUCKET}.s3.amazonaws.com/${_S3_PREFIX}/${_dst_filename}"
+	echo "https://${_DEST_BUCKET}.s3.cn-north-1.amazonaws.com.cn/${_S3_PREFIX}/${_dst_filename}"
     else
         echo "Aborted."
         exit 0
